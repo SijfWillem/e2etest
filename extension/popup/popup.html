@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>E2E Test Generator</h1>
+
+    <!-- Project Selection -->
+    <div class="section">
+      <label for="project-select">Project</label>
+      <div class="project-row">
+        <select id="project-select">
+          <option value="">Select project...</option>
+        </select>
+        <button id="new-project-btn" class="btn-small">+ New</button>
+      </div>
+    </div>
+
+    <!-- New Project Form (hidden by default) -->
+    <div id="new-project-form" class="section hidden">
+      <input type="text" id="project-name" placeholder="Project name">
+      <input type="text" id="project-url" placeholder="Base URL">
+      <input type="text" id="project-folder" placeholder="Output folder path">
+      <div class="button-row">
+        <button id="save-project-btn" class="btn-primary">Save Project</button>
+        <button id="cancel-project-btn" class="btn-secondary">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Current Page Info -->
+    <div class="section">
+      <label>Current Page</label>
+      <div id="current-url" class="url-display">Loading...</div>
+    </div>
+
+    <!-- Capture Button -->
+    <div class="section">
+      <button id="capture-btn" class="btn-primary btn-full" disabled>
+        Capture Page
+      </button>
+      <div id="capture-status" class="status hidden"></div>
+    </div>
+
+    <!-- Test Description -->
+    <div class="section">
+      <label for="test-description">Describe the test</label>
+      <textarea id="test-description" placeholder="e.g., Test that a user can login with valid credentials and sees the dashboard" rows="3"></textarea>
+    </div>
+
+    <!-- Generate Button -->
+    <div class="section">
+      <button id="generate-btn" class="btn-primary btn-full" disabled>
+        Generate Test
+      </button>
+    </div>
+
+    <!-- Loading indicator -->
+    <div id="loading" class="section hidden">
+      <div class="spinner"></div>
+      <span>Generating test...</span>
+    </div>
+
+    <!-- Generated Code -->
+    <div id="code-section" class="section hidden">
+      <label>Generated Test</label>
+      <pre id="generated-code"></pre>
+      <div class="button-row">
+        <button id="copy-btn" class="btn-secondary">Copy</button>
+        <button id="save-btn" class="btn-primary">Save to Project</button>
+      </div>
+      <input type="text" id="file-name" placeholder="filename.spec.ts" class="file-input">
+    </div>
+
+    <!-- Status Messages -->
+    <div id="message" class="message hidden"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
