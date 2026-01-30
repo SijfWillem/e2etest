@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Project {
+  id           String   @id @default(cuid())
+  name         String
+  baseUrl      String
+  outputFolder String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  tests        Test[]
+}
+
+model Test {
+  id            String   @id @default(cuid())
+  projectId     String
+  project       Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  pageUrl       String
+  description   String
+  generatedCode String
+  filePath      String?
+  createdAt     DateTime @default(now())
+}
